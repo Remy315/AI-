@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI自主学习规划系统</title>
+    <link rel="stylesheet" href="./styles.css">
+<base target="_blank">
+</head>
+<body>
+    <div id="app">
+        <!-- 首页 - 登录/注册 -->
+        <div id="page-home" class="page active">
+            <header class="header">
+                <div class="container header-content">
+                    <div class="logo">
+                        <div class="logo-icon">📚</div>
+                        <span>AI学习规划系统</span>
+                    </div>
+                    <div class="header-badge">学术研究工具</div>
+                </div>
+            </header>
+
+            <main class="main">
+                <div class="container hero">
+                    <div class="hero-content">
+                        <div class="badge">
+                            <span>✨</span>
+                            <span>基于大语言模型的智能学习系统</span>
+                        </div>
+                        <h1 class="hero-title">
+                            基于大语言模型的
+                            <span class="highlight">大学生自主学习规划</span>
+                            智能系统
+                        </h1>
+                        <p class="hero-desc">
+                            这是一个学术研究项目，旨在探索AI学习助手如何影响大学生的学习投入、自我调节能力和学习效果。
+                            你的参与将帮助我们更好地理解智能技术在教育中的应用。
+                        </p>
+                        <div class="feature-list">
+                            <div class="feature-item">✅ 数据匿名化处理</div>
+                            <div class="feature-item">✅ 可随时退出</div>
+                            <div class="feature-item">✅ 不影响学业评价</div>
+                        </div>
+                        <div class="feature-cards">
+                            <div class="feature-card">
+                                <div class="feature-icon">🤖</div>
+                                <h3>AI 智能规划</h3>
+                                <p>基于大语言模型，生成个性化学习计划</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">📊</div>
+                                <h3>数据可视化</h3>
+                                <p>实时追踪学习进度，多维度数据看板</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">👥</div>
+                                <h3>学术研究</h3>
+                                <p>探索AI学习助手对学习效果的影响</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🔒</div>
+                                <h3>隐私保护</h3>
+                                <p>数据仅用于匿名统计分析</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="auth-card">
+                        <div class="auth-tabs">
+                            <button class="auth-tab active" data-tab="login">登录</button>
+                            <button class="auth-tab" data-tab="register">注册</button>
+                        </div>
+                        
+                        <div id="login-form" class="auth-form active">
+                            <h2>欢迎回来</h2>
+                            <p class="auth-subtitle">登录你的学习账户继续旅程</p>
+                            <div class="form-group">
+                                <label>学号 / 实验编号</label>
+                                <input type="text" id="login-student-id" placeholder="请输入学号">
+                            </div>
+                            <div class="form-group">
+                                <label>密码</label>
+                                <input type="password" id="login-password" placeholder="请输入密码">
+                            </div>
+                            <button class="btn btn-primary btn-full" onclick="handleLogin()">登录</button>
+                            <div class="demo-hint">
+                                <strong>演示账户：</strong>学号任意，密码任意
+                            </div>
+                        </div>
+
+                        <div id="register-form" class="auth-form">
+                            <h2>创建账户</h2>
+                            <p class="auth-subtitle">注册参与学术研究项目</p>
+                            <div class="form-group">
+                                <label>学号 / 实验编号</label>
+                                <input type="text" id="register-student-id" placeholder="请输入学号">
+                            </div>
+                            <div class="form-group">
+                                <label>密码</label>
+                                <input type="password" id="register-password" placeholder="请输入密码">
+                            </div>
+                            <div class="form-group">
+                                <label>确认密码</label>
+                                <input type="password" id="register-confirm" placeholder="请再次输入密码">
+                            </div>
+                            <div class="consent-check">
+                                <input type="checkbox" id="consent-check">
+                                <label for="consent-check">
+                                    我已阅读并同意
+                                    <a href="#" onclick="showConsent()">知情同意书</a>
+                                </label>
+                            </div>
+                            <button class="btn btn-primary btn-full" onclick="handleRegister()">注册</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="footer">
+                <div class="container footer-content">
+                    <div class="footer-left">
+                        <span>🔒 数据仅用于学术研究，严格保密处理</span>
+                    </div>
+                    <div class="footer-links">
+                        <a href="#">关于项目</a>
+                        <a href="#">隐私说明</a>
+                        <a href="#">联系方式</a>
+                    </div>
+                </div>
+                <p class="copyright">© 2024 基于大语言模型的大学生自主学习规划智能系统 · 学术研究项目</p>
+            </footer>
+        </div>
+
+        <!-- 画像页面 -->
+        <div id="page-profile" class="page">
+            <div class="container profile-container">
+                <div class="profile-header">
+                    <div class="badge">
+                        <span>📚</span>
+                        <span>创建你的学习画像</span>
+                    </div>
+                    <h1>完善个人信息</h1>
+                    <p>这些信息将帮助AI为你生成个性化的学习计划</p>
+                </div>
+
+                <div class="step-indicator">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <span>基本信息</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <span>自我调节学习</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <span>学习投入</span>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <!-- 步骤1: 基本信息 -->
+                    <div id="profile-step-1" class="profile-step active">
+                        <h2>基本信息</h2>
+                        <p class="step-desc">请填写你的基本信息和学习目标</p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>年级</label>
+                                <select id="profile-grade">
+                                    <option value="">请选择年级</option>
+                                    <option value="1">大一</option>
+                                    <option value="2">大二</option>
+                                    <option value="3">大三</option>
+                                    <option value="4">大四</option>
+                                    <option value="5">研究生</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>专业</label>
+                                <input type="text" id="profile-major" placeholder="请输入你的专业">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>当前GPA（选填）</label>
+                                <input type="number" id="profile-gpa" placeholder="0.00 - 4.00" step="0.1" min="0" max="4">
+                            </div>
+                            <div class="form-group">
+                                <label>每周可投入学习时间: <span id="hours-display" class="highlight">20</span> 小时</label>
+                                <input type="range" id="profile-hours" min="5" max="40" value="20" oninput="updateHoursDisplay(this.value)">
+                                <div class="range-labels">
+                                    <span>5h</span>
+                                    <span>40h</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>主要学习目标（可多选）</label>
+                            <div class="goal-options">
+                                <label class="goal-option"><input type="checkbox" value="improve_gpa"> 提高绩点</label>
+                                <label class="goal-option"><input type="checkbox" value="cet4"> 英语四级</label>
+                                <label class="goal-option"><input type="checkbox" value="cet6"> 英语六级</label>
+                                <label class="goal-option"><input type="checkbox" value="postgraduate"> 考研准备</label>
+                                <label class="goal-option"><input type="checkbox" value="course_improvement"> 某门课提分</label>
+                                <label class="goal-option"><input type="checkbox" value="skill_learning"> 技能学习</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>自律程度自评: <span id="discipline-display" class="highlight">一般 - 需要督促</span></label>
+                            <input type="range" id="profile-discipline" min="1" max="5" value="3" oninput="updateDisciplineDisplay(this.value)">
+                            <div class="range-labels">
+                                <span>1 - 很低</span>
+                                <span>3 - 一般</span>
+                                <span>5 - 很高</span>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn-outline" onclick="navigateTo('home')">返回首页</button>
+                            <button class="btn btn-primary" onclick="nextProfileStep(2)">下一步</button>
+                        </div>
+                    </div>
+
+                    <!-- 步骤2: 自我调节学习问卷 -->
+                    <div id="profile-step-2" class="profile-step">
+                        <h2>自我调节学习</h2>
+                        <p class="step-desc">请根据你的实际情况选择（1=完全不同意，5=完全同意）</p>
+                        
+                        <div class="likert-questions">
+                            <div class="likert-item">
+                                <p>1. 我能够有效地安排自己的学习时间</p>
+                                <div class="likert-scale" data-question="sr1">
+                                    <button class="likert-btn" data-value="1">1</button>
+                                    <button class="likert-btn" data-value="2">2</button>
+                                    <button class="likert-btn" data-value="3">3</button>
+                                    <button class="likert-btn" data-value="4">4</button>
+                                    <button class="likert-btn" data-value="5">5</button>
+                                </div>
+                                <div class="likert-labels">
+                                    <span>完全不同意</span>
+                                    <span>完全同意</span>
+                                </div>
+                            </div>
+                            <div class="likert-item">
+                                <p>2. 我能够为自己设定明确的学习目标</p>
+                                <div class="likert-scale" data-question="sr2">
+                                    <button class="likert-btn" data-value="1">1</button>
+                                    <button class="likert-btn" data-value="2">2</button>
+                                    <button class="likert-btn" data-value="3">3</button>
+                                    <button class="likert-btn" data-value="4">4</button>
+                                    <button class="likert-btn" data-value="5">5</button>
+                                </div>
+                                <div class="likert-labels">
+                                    <span>完全不同意</span>
+                                    <span>完全同意</span>
+                                </div>
+                            </div>
+                            <div class="likert-item">
+                                <p>3. 当学习遇到困难时，我会主动寻找解决方法</p>
+                                <div class="likert-scale" data-question="sr3">
+                                    <button class="likert-btn" data-value="1">1</button>
+                                    <button class="likert-btn" data-value="2">2</button>
+                                    <button class="likert-btn" data-value="3">3</button>
+                                    <button class="likert-btn" data-value="4">4</button>
+                                    <button class="likert-btn" data-value="5">5</button>
+                                </div>
+                                <div class="likert-labels">
+                                    <span>完全不同意</span>
+                                    <span>完全同意</span>
+                                </div>
+                            </div>
+                            <div class="likert-item">
+                                <p>4. 我能够抵制诱惑，专注于学习任务</p>
+                                <div class="likert-scale" data-question="sr4">
+                                    <button class="likert-btn" data-value="1">1</button>
+                                    <button class="likert-btn" data-value="2">2</button>
+                                    <button class="likert-btn" data-value="3">3</button>
+                                    <button class="likert-btn" data-value="4">4</button>
+                                    <button class="likert-btn" data-value="5">5</button>
+                                </div>
+                                <div class="likert-labels">
+                                    <span>完全不同意</span>
+                                    <span>完全同意</span>
+                                </div>
+                            </div>
+                            <div class="likert-item">
+                                <p>5. 我会定期回顾和评估自己的学习进度</p>
+                                <div class="likert-scale" data-question="sr5">
+                                    <button class="likert-btn" data-value="1">1</button>
+                                    <button class="likert-btn" data-value="2">2</button>
+                                    <button class="likert-btn" data-value="3">3</button>
+                                    <button class="likert-btn" data-value="4">4</button>
+                                    <button class="likert-btn" data-value="5">5</button>
+                                </div>
+                                <div class="likert-labels">
+                                    <span>完全不同意</span>
+                                    <span>完全同意</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn-outline" onclick="prevProfileStep(1)">上一步</button>
+                            <button class="btn btn-primary" onclick="nextProfileStep(3)">下一步</button>
+                        </div>
+                    </div>
+
+                    <!-- 步骤3: 学习投入问卷 -->
+                    <div id="profile-step-3" class="profile-step">
+                        <h2>学习投入</h2>
+                        <p class="step-desc">请评估你的学习投入程度（1=完全不同意，5=完全同意）</p>
+                        
+                        <div class="likert-questions">
+                            <div class="likert-item">
+                                <p>1. 我对学习充满热情</p>
+                                <div class="likert-scale" data-question="en1">
+                                    <button class="likert-btn" data-value="1">1</button>
+                                    <button class="likert-btn" data-value="2">2</button>
+                                    <button class="likert-btn" data-value="3">3</button>
+                                    <button class="likert-btn" data-value="4">4</button>
+                                    <button class="likert-btn" data-value="5">5</button>
+                                </div>
+                                <div class="likert-labels">
+                                    <span>完全不同意</span>
+                                    <span>完全同意</span>
+                                </div>
+                            </div>
+                            <div class="likert-item">
+                                <p>2. 我愿意为学习付出额外努力</p>
+                                <div class="likert-scale" data-question="en2">
+                                    <button class="likert-btn" data-value="1">1</button>
+                                    <button class="likert-btn" data-value="2">2</button>
+                                    <button class="likert-btn" data-value="3">3</button>
+                                    <button class="likert-btn" data-value="4">4</button>
+                                    <button class="likert-btn" data-value="5">5</button>
+                                </div>
+                                <div class="likert-labels">
+                                    <span>完全不同意</span>
+                                    <span>完全同意</span>
+                                </div>
+                            </div>
+                            <div class="likert-item">
+                                <p>3. 学习时我能够全身心投入</p>
+                                <div class="likert-scale" data-question="en3">
+                                    <button class="likert-btn" data-value="1">1</button>
+                                    <button class="likert-btn" data-value="2">2</button>
+                                    <button class="likert-btn" data-value="3">3</button>
+                                    <button class="likert-btn" data-value="4">4</button>
+                                    <button class="likert-btn" data-value="5">5</button>
+                                </div>
+                                <div class="likert-labels">
+                                    <span>完全不同意</span>
+                                    <span>完全同意</span>
+                                </div>
+                            </div>
+                            <div class="likert-item">
+                                <p>4. 我认为学习是有意义和价值的</p>
+                                <div class="likert-scale" data-question="en4">
+                                    <button class="likert-btn" data-value="1">1</button>
+                                    <button class="likert-btn" data-value="2">2</button>
+                                    <button class="likert-btn" data-value="3">3</button>
+                                    <button class="likert-btn" data-value="4">4</button>
+                                    <button class="likert-btn" data-value="5">5</button>
+                                </div>
+                                <div class="likert-labels">
+                                    <span>完全不同意</span>
+                                    <span>完全同意</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn-outline" onclick="prevProfileStep(2)">上一步</button>
+                            <button class="btn btn-primary" onclick="generateProfile()">生成我的学习档案</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <span class="info-icon">ℹ️</span>
+                    <div>
+                        <p class="info-title">为什么需要这些信息？</p>
+                        <p class="info-text">你的学习画像将帮助AI系统了解你的学习背景、目标和能力特点，从而生成更适合你的学习计划。所有信息仅用于生成个性化计划，研究分析时将完全匿名化处理。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 仪表盘页面 -->
+        <div id="page-dashboard" class="page">
+            <header class="dashboard-header">
+                <div class="container dashboard-header-content">
+                    <div class="dashboard-nav">
+                        <div class="logo-small">
+                            <div class="logo-icon-small">📚</div>
+                            <span>AI学习规划系统</span>
+                        </div>
+                        <nav class="nav-links">
+                            <a href="#" class="nav-link active" onclick="navigateTo('dashboard')">规划中心</a>
+                            <a href="#" class="nav-link" onclick="navigateTo('stats')">数据看板</a>
+                            <a href="#" class="nav-link" onclick="navigateTo('admin')">研究者后台</a>
+                        </nav>
+                    </div>
+                    <div class="user-info">
+                        <span id="dashboard-user-id">20213001</span>
+                        <button class="btn btn-ghost" onclick="navigateTo('home')">退出</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="dashboard-main">
+                <div class="container">
+                    <!-- 周目标横幅 -->
+                    <div class="week-goal-banner">
+                        <span>✨</span>
+                        <div>
+                            <p class="week-goal-label">本周目标</p>
+                            <p class="week-goal-text">本周重点：完成管理学原理第三章复习，每天背诵30个英语六级单词，准备周五的小组报告</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <!-- 左侧：任务计划 -->
+                        <div class="dashboard-left">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="tab-buttons">
+                                        <button class="tab-btn active" data-tab="today">今日任务</button>
+                                        <button class="tab-btn" data-tab="week">本周计划</button>
+                                        <button class="tab-btn" data-tab="adjust">调整计划</button>
+                                    </div>
+                                    <div class="completion-rate">
+                                        <span class="rate-value" id="today-completion">50%</span>
+                                        <span class="rate-label">完成度</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="today-progress" style="width: 50%"></div>
+                                </div>
+
+                                <div id="tab-today" class="tab-content active">
+                                    <div class="task-list" id="today-task-list">
+                                        <!-- 任务项将通过JS动态生成 -->
+                                    </div>
+                                </div>
+
+                                <div id="tab-week" class="tab-content">
+                                    <div class="week-plan" id="week-plan-list">
+                                        <!-- 周计划将通过JS动态生成 -->
+                                    </div>
+                                </div>
+
+                                <div id="tab-adjust" class="tab-content">
+                                    <div class="adjust-placeholder">
+                                        <div class="adjust-icon">➕</div>
+                                        <p>添加新任务或调整现有任务</p>
+                                        <button class="btn btn-outline">添加任务</button>
+                                    </div>
+                                    <div class="adjust-tip">
+                                        <span>💡</span>
+                                        <span>建议：每周调整计划不宜超过3次，以保持学习的连贯性</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 右侧：打卡与反思 -->
+                        <div class="dashboard-right">
+                            <!-- 今日打卡 -->
+                            <div class="card">
+                                <div class="card-header-small">
+                                    <h3>✅ 今日打卡</h3>
+                                </div>
+                                <div class="stats-grid">
+                                    <div class="stat-item">
+                                        <span class="stat-value" id="stat-total">4</span>
+                                        <span class="stat-label">总任务</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-value stat-success" id="stat-completed">2</span>
+                                        <span class="stat-label">已完成</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-value stat-warning" id="stat-pending">2</span>
+                                        <span class="stat-label">待完成</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>今天遇到的困难（可多选）</label>
+                                    <div class="difficulty-tags">
+                                        <span class="difficulty-tag" data-value="time">时间不够</span>
+                                        <span class="difficulty-tag" data-value="hard">任务太难</span>
+                                        <span class="difficulty-tag" data-value="confused">看不懂</span>
+                                        <span class="difficulty-tag" data-value="mood">心情不好</span>
+                                        <span class="difficulty-tag" data-value="other">其他</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>今日学习投入度: <span id="engagement-display" class="highlight">3 分</span></label>
+                                    <input type="range" min="1" max="5" value="3" oninput="updateEngagementDisplay(this.value)">
+                                    <div class="range-labels">
+                                        <span>1 - 很低</span>
+                                        <span>5 - 很高</span>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-primary btn-full" onclick="saveCheckin()">保存打卡</button>
+                            </div>
+
+                            <!-- 每日反思 -->
+                            <div class="card">
+                                <div class="card-header-small">
+                                    <h3>💬 每日反思</h3>
+                                    <p class="reflection-prompt">今天你最想改进的学习方法是什么？</p>
+                                </div>
+                                <textarea class="reflection-textarea" placeholder="写下你的反思（50-200字）..."></textarea>
+                                <div class="reflection-count">
+                                    <span>0 字</span>
+                                    <span>建议 50-200 字</span>
+                                </div>
+                            </div>
+
+                            <!-- AI建议 -->
+                            <div class="card">
+                                <div class="card-header-small">
+                                    <h3>💡 AI 学习建议</h3>
+                                </div>
+                                <div id="ai-suggestion-content">
+                                    <p class="ai-suggestion-placeholder">基于今天的完成情况，AI可以为你提供个性化建议</p>
+                                    <button class="btn btn-outline btn-full" onclick="getAiSuggestion()">
+                                        <span>✨</span> 获取AI建议
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 本周概览 -->
+                            <div class="card">
+                                <div class="card-header-small">
+                                    <h3>📈 本周概览</h3>
+                                </div>
+                                <div class="overview-stats">
+                                    <div class="overview-item">
+                                        <span>本周完成率</span>
+                                        <span class="overview-value">75%</span>
+                                    </div>
+                                    <div class="overview-item">
+                                        <span>连续打卡</span>
+                                        <span class="overview-value overview-success">5 天</span>
+                                    </div>
+                                    <div class="overview-item">
+                                        <span>总学习时长</span>
+                                        <span class="overview-value">16.5 小时</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-ghost btn-full" onclick="navigateTo('stats')">
+                                    查看详细数据 →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- 数据看板页面 -->
+        <div id="page-stats" class="page">
+            <header class="dashboard-header">
+                <div class="container dashboard-header-content">
+                    <div class="dashboard-nav">
+                        <div class="logo-small">
+                            <div class="logo-icon-small">📚</div>
+                            <span>AI学习规划系统</span>
+                        </div>
+                        <nav class="nav-links">
+                            <a href="#" class="nav-link" onclick="navigateTo('dashboard')">规划中心</a>
+                            <a href="#" class="nav-link active" onclick="navigateTo('stats')">数据看板</a>
+                            <a href="#" class="nav-link" onclick="navigateTo('admin')">研究者后台</a>
+                        </nav>
+                    </div>
+                    <button class="btn btn-outline" onclick="navigateTo('dashboard')">← 返回</button>
+                </div>
+            </header>
+
+            <main class="dashboard-main">
+                <div class="container">
+                    <h1 class="page-title">学习数据看板</h1>
+
+                    <!-- 数据说明 -->
+                    <div class="info-box info-blue">
+                        <span class="info-icon">ℹ️</span>
+                        <div>
+                            <p class="info-title">数据说明</p>
+                            <p class="info-text">以上数据仅用于帮助你反思和调整学习策略，不作为任何正式学业评价依据。所有数据在研究分析时将进行匿名化处理。</p>
+                        </div>
+                    </div>
+
+                    <!-- 关键指标 -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon metric-blue">📅</div>
+                            <div class="metric-value">28</div>
+                            <div class="metric-label">累计学习天数</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon metric-green">🎯</div>
+                            <div class="metric-value">72%</div>
+                            <div class="metric-label">平均完成率</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon metric-purple">🏆</div>
+                            <div class="metric-value">186</div>
+                            <div class="metric-label">已完成任务</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon metric-orange">⏰</div>
+                            <div class="metric-value">142.5</div>
+                            <div class="metric-label">总学习时长(小时)</div>
+                        </div>
+                    </div>
+
+                    <!-- 图表区域 -->
+                    <div class="stats-grid-2">
+                        <div class="card">
+                            <div class="card-header-small">
+                                <h3>📈 多周完成度趋势</h3>
+                                <p>过去几周的任务完成率变化趋势</p>
+                            </div>
+                            <div class="chart-container">
+                                <div class="bar-chart">
+                                    <div class="bar-item">
+                                        <span class="bar-label">01-01</span>
+                                        <div class="bar-wrapper">
+                                            <div class="bar" style="width: 65%">65%</div>
+                                        </div>
+                                    </div>
+                                    <div class="bar-item">
+                                        <span class="bar-label">01-08</span>
+                                        <div class="bar-wrapper">
+                                            <div class="bar" style="width: 70%">70%</div>
+                                        </div>
+                                    </div>
+                                    <div class="bar-item">
+                                        <span class="bar-label">01-15</span>
+                                        <div class="bar-wrapper">
+                                            <div class="bar" style="width: 68%">68%</div>
+                                        </div>
+                                    </div>
+                                    <div class="bar-item">
+                                        <span class="bar-label">01-22</span>
+                                        <div class="bar-wrapper">
+                                            <div class="bar" style="width: 75%">75%</div>
+                                        </div>
+                                    </div>
+                                    <div class="bar-item">
+                                        <span class="bar-label">01-29</span>
+                                        <div class="bar-wrapper">
+                                            <div class="bar" style="width: 76%">76%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chart-insight">
+                                <span>趋势分析</span>
+                                <span class="insight-badge">稳步提升</span>
+                                <p>你的完成率从65%提升到76%，呈现稳步上升趋势。继续保持！</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header-small">
+                                <h3>📊 任务类型分布</h3>
+                                <p>不同类型任务的完成数量统计</p>
+                            </div>
+                            <div class="task-type-chart">
+                                <div class="type-item">
+                                    <span class="type-name">练习</span>
+                                    <div class="type-bar-wrapper">
+                                        <div class="type-bar type-practice" style="width: 85%"></div>
+                                    </div>
+                                    <span class="type-count">68个 (37%)</span>
+                                </div>
+                                <div class="type-item">
+                                    <span class="type-name">预习</span>
+                                    <div class="type-bar-wrapper">
+                                        <div class="type-bar type-preview" style="width: 60%"></div>
+                                    </div>
+                                    <span class="type-count">45个 (24%)</span>
+                                </div>
+                                <div class="type-item">
+                                    <span class="type-name">复习</span>
+                                    <div class="type-bar-wrapper">
+                                        <div class="type-bar type-review" style="width: 45%"></div>
+                                    </div>
+                                    <span class="type-count">32个 (17%)</span>
+                                </div>
+                                <div class="type-item">
+                                    <span class="type-name">背诵</span>
+                                    <div class="type-bar-wrapper">
+                                        <div class="type-bar type-memorization" style="width: 40%"></div>
+                                    </div>
+                                    <span class="type-count">28个 (15%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 成就区域 -->
+                    <div class="card">
+                        <div class="card-header-small">
+                            <h3>🏆 学习成就</h3>
+                        </div>
+                        <div class="achievements-grid">
+                            <div class="achievement-card achievement-amber">
+                                <div class="achievement-icon">⚡</div>
+                                <p class="achievement-name">连续打卡</p>
+                                <p class="achievement-value">7天</p>
+                            </div>
+                            <div class="achievement-card achievement-blue">
+                                <div class="achievement-icon">🎯</div>
+                                <p class="achievement-name">完美周</p>
+                                <p class="achievement-value">1周</p>
+                            </div>
+                            <div class="achievement-card achievement-green">
+                                <div class="achievement-icon">📚</div>
+                                <p class="achievement-name">学习达人</p>
+                                <p class="achievement-value">142h</p>
+                            </div>
+                            <div class="achievement-card achievement-purple">
+                                <div class="achievement-icon">📈</div>
+                                <p class="achievement-name">进步之星</p>
+                                <p class="achievement-value">+11%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- 研究者后台页面 -->
+        <div id="page-admin" class="page">
+            <header class="dashboard-header">
+                <div class="container dashboard-header-content">
+                    <div class="dashboard-nav">
+                        <div class="logo-small">
+                            <div class="logo-icon-small">🛡️</div>
+                            <span>研究者后台</span>
+                        </div>
+                        <nav class="nav-links">
+                            <a href="#" class="nav-link" onclick="navigateTo('dashboard')">规划中心</a>
+                            <a href="#" class="nav-link" onclick="navigateTo('stats')">数据看板</a>
+                            <a href="#" class="nav-link active" onclick="navigateTo('admin')">研究者后台</a>
+                        </nav>
+                    </div>
+                    <div class="user-info">
+                        <span>管理员</span>
+                        <button class="btn btn-ghost" onclick="navigateTo('dashboard')">退出</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="dashboard-main">
+                <div class="container">
+                    <h1 class="page-title">研究者后台</h1>
+
+                    <!-- 概览卡片 -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon metric-blue">👥</div>
+                            <div class="metric-value">5</div>
+                            <div class="metric-label">总参与者</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon metric-green">✅</div>
+                            <div class="metric-value">4</div>
+                            <div class="metric-label">进行中</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon metric-amber">📊</div>
+                            <div class="metric-value">73%</div>
+                            <div class="metric-label">实验组平均完成率</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon metric-purple">🗄️</div>
+                            <div class="metric-value">127</div>
+                            <div class="metric-label">总打卡天数</div>
+                        </div>
+                    </div>
+
+                    <!-- 实验组对比 -->
+                    <div class="stats-grid-2">
+                        <div class="card">
+                            <div class="card-header-small">
+                                <h3>🔵 实验组 (AI辅助)</h3>
+                            </div>
+                            <div class="group-stats">
+                                <div class="group-stat-row">
+                                    <div class="group-stat">
+                                        <span class="group-stat-value">3</span>
+                                        <span class="group-stat-label">人数</span>
+                                    </div>
+                                    <div class="group-stat">
+                                        <span class="group-stat-value">73%</span>
+                                        <span class="group-stat-label">平均完成率</span>
+                                    </div>
+                                </div>
+                                <div class="group-detail">
+                                    <div class="group-detail-item">
+                                        <span>平均投入度</span>
+                                        <span>4.1/5</span>
+                                    </div>
+                                    <div class="group-detail-item">
+                                        <span>留存率</span>
+                                        <span class="text-green">100%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header-small">
+                                <h3>⚪ 对照组 (无AI辅助)</h3>
+                            </div>
+                            <div class="group-stats">
+                                <div class="group-stat-row">
+                                    <div class="group-stat">
+                                        <span class="group-stat-value">2</span>
+                                        <span class="group-stat-label">人数</span>
+                                    </div>
+                                    <div class="group-stat">
+                                        <span class="group-stat-value">60%</span>
+                                        <span class="group-stat-label">平均完成率</span>
+                                    </div>
+                                </div>
+                                <div class="group-detail">
+                                    <div class="group-detail-item">
+                                        <span>平均投入度</span>
+                                        <span>3.5/5</span>
+                                    </div>
+                                    <div class="group-detail-item">
+                                        <span>留存率</span>
+                                        <span class="text-gray">50%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 参与者列表 -->
+                    <div class="card">
+                        <div class="card-header-small">
+                            <h3>👥 参与者列表</h3>
+                            <p>共 5 名参与者（数据已脱敏处理）</p>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>参与者ID</th>
+                                        <th>分组</th>
+                                        <th>状态</th>
+                                        <th>加入日期</th>
+                                        <th>活跃天数</th>
+                                        <th>平均完成率</th>
+                                        <th>最后活跃</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="mono">a1b2c3d4</td>
+                                        <td><span class="badge badge-blue">实验组</span></td>
+                                        <td><span class="badge badge-green">进行中</span></td>
+                                        <td>2024-01-01</td>
+                                        <td>28 天</td>
+                                        <td class="text-blue">72%</td>
+                                        <td>2024-01-29</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="mono">e5f6g7h8</td>
+                                        <td><span class="badge badge-gray">对照组</span></td>
+                                        <td><span class="badge badge-green">进行中</span></td>
+                                        <td>2024-01-01</td>
+                                        <td>25 天</td>
+                                        <td class="text-blue">65%</td>
+                                        <td>2024-01-28</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="mono">i9j0k1l2</td>
+                                        <td><span class="badge badge-blue">实验组</span></td>
+                                        <td><span class="badge badge-green">进行中</span></td>
+                                        <td>2024-01-02</td>
+                                        <td>26 天</td>
+                                        <td class="text-green">78%</td>
+                                        <td>2024-01-29</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="mono">m3n4o5p6</td>
+                                        <td><span class="badge badge-gray">对照组</span></td>
+                                        <td><span class="badge badge-gray">已退出</span></td>
+                                        <td>2024-01-02</td>
+                                        <td>10 天</td>
+                                        <td class="text-orange">55%</td>
+                                        <td>2024-01-12</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="mono">q7r8s9t0</td>
+                                        <td><span class="badge badge-blue">实验组</span></td>
+                                        <td><span class="badge badge-green">进行中</span></td>
+                                        <td>2024-01-03</td>
+                                        <td>24 天</td>
+                                        <td class="text-blue">70%</td>
+                                        <td>2024-01-28</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 数据导出 -->
+                    <div class="card">
+                        <div class="card-header-small">
+                            <h3>📥 数据导出</h3>
+                            <p>导出数据用于SPSS、Stata或Python分析</p>
+                        </div>
+                        <div class="export-options">
+                            <div class="export-card">
+                                <h4>用户画像数据</h4>
+                                <p>包含基本信息、学习目标、前测得分等</p>
+                                <button class="btn btn-outline">导出 CSV</button>
+                            </div>
+                            <div class="export-card">
+                                <h4>每日打卡数据</h4>
+                                <p>包含任务完成情况、困难点、反思等</p>
+                                <button class="btn btn-outline">导出 CSV</button>
+                            </div>
+                            <div class="export-card">
+                                <h4>问卷量表数据</h4>
+                                <p>包含自我调节学习、学习投入等量表得分</p>
+                                <button class="btn btn-outline">导出 CSV</button>
+                            </div>
+                        </div>
+                        <div class="export-note">
+                            <span>📅</span>
+                            <div>
+                                <p><strong>导出注意事项</strong></p>
+                                <ul>
+                                    <li>所有导出的数据均已进行匿名化处理</li>
+                                    <li>反思文本为可选导出项</li>
+                                    <li>建议定期备份数据</li>
+                                    <li>数据仅用于学术研究</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- 知情同意书弹窗 -->
+        <div id="consent-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🛡️ 知情同意书与隐私说明</h2>
+                    <button class="modal-close" onclick="hideConsent()">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="consent-section">
+                        <h4>1. 研究目的</h4>
+                        <p>本研究旨在探索基于大语言模型的AI学习助手对大学生学习投入、自我调节能力和学习效果的影响。</p>
+                    </div>
+                    <div class="consent-section">
+                        <h4>2. 数据收集内容</h4>
+                        <ul>
+                            <li>基本信息：年级、专业（用于分组分析）</li>
+                            <li>学习画像：学习目标、自律程度自评、每周学习时间</li>
+                            <li>学习计划：AI生成的计划内容、你的调整记录</li>
+                            <li>执行数据：任务完成情况、打卡记录</li>
+                            <li>反思内容：每日反思、周度反馈（可选）</li>
+                            <li>问卷数据：自我调节学习能力、学习投入等量表得分</li>
+                        </ul>
+                    </div>
+                    <div class="consent-section">
+                        <h4>3. 数据使用与保护</h4>
+                        <ul>
+                            <li>所有数据仅用于学术统计分析，不用于商业目的</li>
+                            <li>发表研究成果时，所有数据将匿名化处理</li>
+                            <li>数据存储在安全的服务器上，仅限研究人员访问</li>
+                            <li>你可以随时导出或删除自己的数据</li>
+                        </ul>
+                    </div>
+                    <div class="consent-section">
+                        <h4>4. 参与权益</h4>
+                        <ul>
+                            <li><strong>自愿参与：</strong>你可以随时退出研究，无需说明理由</li>
+                            <li><strong>无影响：</strong>参与或退出不会影响你的学业评价</li>
+                            <li><strong>免费使用：</strong>你可以免费使用AI学习规划功能</li>
+                            <li><strong>数据查看：</strong>你可以随时查看自己的学习数据</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" onclick="hideConsent()">关闭</button>
+                    <button class="btn btn-primary" onclick="agreeConsent()">我同意参与研究</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
